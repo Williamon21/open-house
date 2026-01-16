@@ -18,7 +18,8 @@ router.get("/sign-out", (req, res) => {
 });
 
 router.post("/sign-in", async (req, res) => {
-  const userInDB = await User.findOne({ username: req.body.username });
+  const userInDB = await User.findOne({ username: req.body.username }).select('+password');
+
   if (!userInDB) {
     return res.send(
       `A user with username ${req.body.username} does not exist.`

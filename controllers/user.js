@@ -13,10 +13,10 @@ router.get("/profile", async (req, res) => {
       favoritedByUsers: req.session.user._id,
     }).populate('owner');
 
-    res.render('users/show.ejs' , {
-        myListings,
-        myFavorites,
-    })
+    res.render('users/show.ejs', {
+  myListings,
+  myFavoriteListings: myFavorites
+});
 
   } catch (error) {
     req.session.message = error.message;

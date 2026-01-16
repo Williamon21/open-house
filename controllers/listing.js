@@ -150,15 +150,19 @@ router.get("/:listingId", async (req, res) => {
       throw new Error(
         `Failed to find a property with id ${req.params.listingId}`
       );
-    res.render("listings/show.ejs", { listing: {
-      price: currency,
-      _id: foundListing._id,
-      size: foundListing.size,
-      streetAddress: foundListing.streetAddress,
-      city: foundListing.city,
-      owner: foundListing.owner,
-      favoritedByUsers: foundListing.favoritedByUsers
-    }, userHasLikedItem});
+    res.render("listings/show.ejs", {
+  listing: {
+    price: currency,
+    _id: foundListing._id,
+    size: foundListing.size,
+    streetAddress: foundListing.streetAddress,
+    city: foundListing.city,
+    owner: foundListing.owner,
+    favoritedByUsers: foundListing.favoritedByUsers,
+  },
+  userHasFavorited: userHasLikedItem
+});
+
   } catch (error) {
     console.log(error);
     req.session.message = error.message;
